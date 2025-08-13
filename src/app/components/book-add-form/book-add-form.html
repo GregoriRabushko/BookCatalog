@@ -1,0 +1,25 @@
+<h2 mat-dialog-title>Добаление книги</h2>
+<mat-dialog-content>
+  <form [formGroup]="bookAddForm">
+    <mat-form-field>
+      <mat-label>Название</mat-label>
+      <input matInput placeholder="Введите название книги" formControlName="name" required>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Описание</mat-label>
+      <textarea matInput placeholder="Введите описание книги" formControlName="description"></textarea>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Автор</mat-label>
+      <input matInput placeholder="Введите имя автора" formControlName="author">
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Цена</mat-label>
+      <input matInput placeholder="Введите цену книги" formControlName="price">
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton (click)="cancelDialog()">Отмена</button>
+  <button matButton (click)="confirmDialog()" [disabled]="!bookAddForm.get('name')?.value">Добавить</button>
+</mat-dialog-actions>

@@ -1,0 +1,46 @@
+<div class="demo-container">
+  <div class="demo-table-container">
+    <mat-toolbar color="primary">
+      <button matButton="filled" (click)="openAddedBookDialog()">Добавить книгу</button>
+      <span class="example-spacer"></span>
+      <form [formGroup]="searchForm">
+        <mat-form-field>
+          <mat-select [(value)]="fieldSearch" (selectionChange)="removeSearchValue()">
+            <mat-option value="name">Поиск по названию</mat-option>
+            <mat-option value="author">Поиск по автору</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+          <input matInput placeholder="Поиск" formControlName="dataToSearch">
+        </mat-form-field>
+      </form>
+    </mat-toolbar>
+    <table mat-table [dataSource]="books()" class="demo-table">
+      <ng-container matColumnDef="demo-name">
+        <th mat-header-cell *matHeaderCellDef> Название</th>
+        <td mat-cell *matCellDef="let element"> {{ element.name }}</td>
+      </ng-container>
+      <ng-container matColumnDef="demo-author">
+        <th mat-header-cell *matHeaderCellDef> Автор</th>
+        <td mat-cell *matCellDef="let element"> {{ element.author }}</td>
+      </ng-container>
+      <ng-container matColumnDef="demo-price">
+        <th mat-header-cell *matHeaderCellDef> Цена</th>
+        <td mat-cell *matCellDef="let element"> {{ element.price }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr
+        mat-row
+        [routerLink]="`/book/${row.id}`"
+        *matRowDef="let row; columns: displayedColumns;"
+      ></tr>
+    </table>
+    @if (!books().length) {
+      <div class="no-data-content">
+        <p>Книги не найдены</p>
+        <p>Попробуйте изменить параметры поиска</p>
+      </div>
+    }
+  </div>
+</div>
